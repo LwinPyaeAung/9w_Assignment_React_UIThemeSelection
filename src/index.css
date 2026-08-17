@@ -1,0 +1,57 @@
+/* The app decides the theme itself (default = light), so the light tokens live
+   on :root and the dark ones are swapped in by [data-theme="dark"], which the
+   SettingsProvider sets on <html>. */
+:root {
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  --text: #5b5666;
+  --text-h: #0b0910;
+  --bg: #f4f4f7;
+  --surface: #fff;
+  --border: #e2e1e7;
+  --accent: #2323e0;
+  --accent-text: #fff;
+  --shadow:
+    rgba(0, 0, 0, 0.08) 0 10px 15px -3px, rgba(0, 0, 0, 0.04) 0 4px 6px -2px;
+
+  color-scheme: light;
+  font: 16px/150% var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --bg: #0f1015;
+  --surface: #191a21;
+  --border: #2e303a;
+  --accent: #7b7bff;
+  --accent-text: #0f1015;
+  --shadow:
+    rgba(0, 0, 0, 0.45) 0 10px 15px -3px, rgba(0, 0, 0, 0.3) 0 4px 6px -2px;
+
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+#root {
+  min-height: 100svh;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  color: var(--text-h);
+  font-weight: 600;
+}
