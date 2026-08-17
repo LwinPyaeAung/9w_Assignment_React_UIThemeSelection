@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist -b main -r $(git remote get-url pages)"
+    "deploy": "gh-pages -d dist -b gh-pages -r $(git remote get-url origin)"
   },
   "dependencies": {
     "react": "^19.2.7",
